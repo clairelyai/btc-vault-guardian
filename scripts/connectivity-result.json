@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-12-03T11:43:46.087Z",
+  "rpc": "https://rpc-signet.tachibtc.com",
+  "explorer": "https://signet.tachibtcscan.com",
+  "checks": {
+    "health": {
+      "ok": true,
+      "value": {
+        "status": "ok",
+        "validators": 1
+      }
+    },
+    "status": {
+      "ok": true,
+      "height": "2055098",
+      "raw": {
+        "jsonrpc": "2.0",
+        "id": -1,
+        "result": {
+          "node_info": {
+            "protocol_version": {
+              "p2p": "8",
+              "block": "11",
+              "app": "1"
+            },
+            "id": "251772285c947a349610dd7d6e70feb5319cee80",
+            "listen_addr": "tcp://0.0.0.0:26656",
+            "network": "tachi-signet-1",
+            "version": "0.39.0",
+            "channels": "402021222330386061",
+            "moniker": "vm-node-testnet-1",
+            "other": {
+              "tx_index": "on",
+              "rpc_address": "tcp://127.0.0.1:26657"
+            }
+          },
+          "sync_info": {
+            "latest_block_hash": "938E00C33E941021455E5353F1E16425C3DA9757CB2F3676903A26B19677F663",
+            "latest_app_hash": "CB1AE6DD60DF9F33EEF7402E9CF731DC56B2CA293F92790A60CC3D26E7D492B7",
+            "latest_block_height": "2055098",
+            "latest_block_time": "2026-12-03T11:43:38.437273532Z",
+            "earliest_block_hash": "9DB62FAC36826B43AF0C21C6A869F07DF62B98D662196E42AC1C07EA092D1243",
+            "earliest_app_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "earliest_block_height": "1",
+            "earliest_block_time": "2026-03-28T00:00:00Z",
+            "catching_up": false
+          },
+          "validator_info": {
+            "address": "251772285C947A349610DD7D6E70FEB5319CEE80",
+            "pub_key": {
+              "type": "tendermint/PubKeySecp256k1",
+              "value": "A5SOc1qcOLWFrczL8T+8Ebmld+o5MNNj+NV6VGMAku73"
+            },
+            "voting_power": "10"
+          }
+        }
+      }
+    },
+    "counterCount": {
+      "ok": true,
+      "contract": "0x44569176fb95c275d3f7334327f12c9c795fe850",
+      "count": "1"
+    },
+    "counterCode": {
+      "ok": true,
+      "bytes": 405
+    },
+    "faucet": {
+      "ok": true,
+      "http": 200,
+      "balanceSats": "5447972370",
+      "spendableSats": "5447972370",
+      "degraded": false,
+      "dryRun": false,
+      "windowHours": 24,
+      "caps": {
+        "github": 0.005,
+        "x": 0.0005
+      },
+      "height": 333561
+    }
+  },
+  "allOk": true
+}

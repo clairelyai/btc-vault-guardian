@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC Vault Guardian — Tachi Signet Dashboard</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0b0f14; color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: #9aa7b4; margin: 0 0 24px; font-size: 14px; }
+  .sub a { color: #ffa940; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: #12181f; border: 1px solid #232d38; border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #9aa7b4; margin: 0 0 10px; }
+  .big { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+  .big small { font-size: 15px; font-weight: 600; color: #9aa7b4; }
+  .muted { color: #9aa7b4; font-size: 13px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; word-break: break-all; }
+  a { color: #ffa940; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #1e2630; font-size: 14px; }
+  .row:first-of-type { border-top: 0; }
+  .row .k { color: #9aa7b4; }
+  .row .v { text-align: right; }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px;
+    border-radius: 999px; vertical-align: middle;
+  }
+  .badge.ok { background: #12351f; color: #4ade80; border: 1px solid #1f6b3a; }
+  .badge.no { background: #3d1620; color: #f87171; border: 1px solid #7f2d3a; }
+  .badge.live { background: #2e1c07; color: #ffa940; border: 1px solid #7a4d16; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 4px; }
+  th, td { text-align: left; padding: 10px 8px; border-top: 1px solid #1e2630; vertical-align: top; }
+  th { color: #9aa7b4; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  tr:first-child th { border-top: 0; }
+  .wide { grid-column: 1 / -1; }
+  .how { background: #1a1409; border: 1px solid #4d3a1d; }
+  .how p { margin: 0; font-size: 15px; }
+  .foot { margin-top: 24px; color: #7c8a97; font-size: 12.5px; }
+  .price-up { color: #4ade80; } .price-down { color: #f87171; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BTC Vault Guardian</h1>
+  <p class="sub">AI agent + on-chain guardrails on Bitcoin via Tachi Signet &middot; ETHGlobal Agentic Markets &mdash; &ldquo;Best Agentic App on Bitcoin with Tachi&rdquo; &middot; Explorer: <a href="https://signet.tachibtcscan.com">signet.tachibtcscan.com</a></p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Live BTC price &middot; CoinGecko</h2>
+      <div class="big" id="btc-price">$42,864 <small>USD</small></div>
+      <div class="muted" id="btc-change">24h: &minus;17.63% &middot; <span id="btc-src">price as fetched when this page was built, Dec 5, 2026 22:11 MYT</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Vault balance</h2>
+      <div class="big">735,093 <small>TestUSD</small></div>
+      <div class="muted">Balance after the latest live AI run, Dec 5, 2026. Vault started at 1,000,000 TestUSD.</div>
+    </div>
+
+    <div class="card">
+      <h2>GuardedVault contract</h2>
+      <div class="mono"><a href="https://signet.tachibtcscan.com/address/0x3e5683a272f482f17e2f28b9cb8963190924c488">0x3e5683a272f482f17e2f28b9cb8963190924c488</a></div>
+      <div class="row"><span class="k">Network</span><span class="v">Tachi Signet (testnet)</span></div>
+      <div class="row"><span class="k">Single-move cap</span><span class="v">10% of vault</span></div>
+      <div class="row"><span class="k">Recipient rule</span><span class="v">whitelist only</span></div>
+      <div class="row"><span class="k">Agent / strategy wallet</span><span class="v mono"><a href="https://signet.tachibtcscan.com/address/0x707c46b9573b50bb6508af7abea4babf3d9c0af5">0x707c&hellip;c0af5</a></span></div>
+    </div>
+
+    <div class="card">
+      <h2>TestUSD token</h2>
+      <div class="mono"><a href="https://signet.tachibtcscan.com/address/0x7a35f5a2fec094ec866787577512451a0318c2ef">0x7a35f5a2fec094ec866787577512451a0318c2ef</a></div>
+      <div class="row"><span class="k">Decimals</span><span class="v">18</span></div>
+      <div class="row"><span class="k">Supply minted to vault</span><span class="v">1,000,000 TestUSD</span></div>
+      <div class="row"><span class="k">Value</span><span class="v">Test token only &mdash; no real value</span></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Agent identity &mdash; ENS (Sepolia) <span class="badge live" id="ens-badge">CHECKING&hellip;</span></h2>
+      <p class="muted" style="margin:0 0 10px;">The agent&rsquo;s identity is an ENS name, and the strategy wallet is found by resolving its ENS name &mdash; not by a hard-coded address. Everything below is fetched live from Sepolia in your browser; if the fetch fails, this card says so instead of showing stale values.</p>
+      <div class="row"><span class="k">Agent name</span><span class="v mono">btcvaultguardian.eth</span></div>
+      <div class="row"><span class="k">Resolves to</span><span class="v mono" id="ens-address">checking&hellip;</span></div>
+      <div class="row"><span class="k">Strategy wallet</span><span class="v mono">strategy.btcvaultguardian.eth &rarr; <span id="ens-recipient">checking&hellip;</span></span></div>
+      <div class="row"><span class="k">Agent subname</span><span class="v mono">agent.btcvaultguardian.eth &rarr; <span id="ens-agent-sub">checking&hellip;</span></span></div>
+      <div class="row"><span class="k">Primary name</span><span class="v" id="ens-primary">checking&hellip;</span></div>
+      <div id="ens-records"><p class="muted" style="margin:10px 0 0;">Loading ENS text records&hellip;</p></div>
+      <p class="muted" style="margin:10px 0 0;" id="ens-note">Resolving via the ENS Universal Resolver on Sepolia (testnet). The vault itself stays on Tachi Signet &mdash; ENS is the identity layer, not the settlement layer.</p>
+    </div>
+
+    <div class="card wide">
+      <h2>Latest live AI decision <span class="badge live">LIVE &middot; real OpenAI</span></h2>
+      <div class="row"><span class="k">Decision</span><span class="v"><strong>Rebalance 5% of the vault</strong> to the strategy wallet</span></div>
+      <div class="row"><span class="k">Amount moved</span><span class="v"><strong>38,689 TestUSD</strong></span></div>
+      <div class="row"><span class="k">Outcome</span><span class="v"><span class="badge ok">EXECUTED</span></span></div>
+      <div class="row"><span class="k">Model</span><span class="v">gpt-4.1-mini (real OpenAI call)</span></div>
+      <div class="row"><span class="k">Gas used</span><span class="v">48,186</span></div>
+      <div class="row"><span class="k">Vault after</span><span class="v">773,782 &rarr; 735,093 TestUSD</span></div>
+      <div class="row"><span class="k">Transaction</span><span class="v mono"><a href="https://signet.tachibtcscan.com/tx/02a34c07d0bc02b8f870ed463e868de5ae0cf939d15bc8b800249c836860ec">02a34c07&hellip;6860ec</a></span></div>
+      <p class="muted" style="margin:10px 0 0;">AI&rsquo;s reason: &ldquo;Rebalance: transferring 5% of the vault balance to strategy wallet as per strategy.&rdquo; Market at decision time: BTC $42,864 (&minus;17.63% in 24h, live CoinGecko). Demo recording, Dec 5, 2026.</p>
+    </div>
+
+    <div class="card wide">
+      <h2>Guardrail decisions &mdash; the contract decides, not the agent</h2>
+      <table>
+        <tr><th>Case</th><th>Proposal</th><th>Outcome</th><th>Transaction</th></tr>
+        <tr>
+          <td><strong>A</strong> &middot; compliant move</td>
+          <td>5% (38,689 TestUSD) to the whitelisted strategy wallet</td>
+          <td><span class="badge ok">EXECUTED</span><br><span class="muted">live AI run, Dec 5</span></td>
+          <td class="mono"><a href="https://signet.tachibtcscan.com/tx/02a34c07d0bc02b8f870ed463e868de5ae0cf939d15bc8b800249c836860ec">02a34c07&hellip;6860ec</a></td>
+        </tr>
+        <tr>
+          <td><strong>B</strong> &middot; over the cap</td>
+          <td>20% (147,018 TestUSD) to the strategy wallet &mdash; over the 10% single-move cap</td>
+          <td><span class="badge no">REJECTED &middot; code 3</span><br><span class="muted">over single cap &middot; 0 moved &middot; live AI run, Dec 5</span></td>
+          <td class="mono"><a href="https://signet.tachibtcscan.com/tx/2a1e2e683bd43167df63b9f930f41879cbaf54cf1d4cd0b8a57054607ef6b0e1">2a1e2e68&hellip;6b0e1</a></td>
+        </tr>
+        <tr>
+          <td><strong>B2</strong> &middot; not whitelisted</td>
+          <td>5% (36,754.65 TestUSD) to an unknown wallet <span class="mono">0x0000&hellip;dEaD</span></td>
+          <td><span class="badge no">REJECTED &middot; code 2</span><br><span class="muted">not whitelisted &middot; 0 moved &middot; mock demo run, Dec 5</span></td>
+          <td class="mono"><a href="https://signet.tachibtcscan.com/tx/8d9a65f5b810827612a5d61af5b2cbd87e8429602ce76b4f1b0947a4ed79b18">8d9a65f5&hellip;79b18</a></td>
+        </tr>
+      </table>
+      <p class="muted" style="margin:12px 0 0;">A rejection still lands on-chain as a successful transaction (receipt status 1) &mdash; the contract emits a <span class="mono">Rejected</span> event and moves nothing. That is the point: the bad proposal is stopped <em>and</em> publicly visible.</p>
+    </div>
+
+    <div class="card wide how">
+      <h2>How it works</h2>
+      <p>The AI proposes a move. The GuardedVault contract checks two rules before moving any funds: <strong>no single move over 10% of the vault</strong>, and <strong>the recipient must be on the whitelist</strong>. A proposal that breaks a rule is rejected on-chain &mdash; no funds move, and the rejection is public for anyone to verify.</p>
+    </div>
+  </div>
+
+  <p class="foot">All figures are real on-chain data from Tachi Signet, Dec 3&ndash;5, 2026 &mdash; no invented numbers. Testnet only: TestUSD and Signet BTC have no real value. Dashboard built Dec 3, 2026 &middot; guardrail table updated Dec 5, 2026 with the demo-recording runs (A live execute, B live reject, B2 mock reject). If the live price above does not refresh, the CoinGecko request was blocked and the build-time price is shown instead.</p>
+</div>
+
+<script>
+(function () {
+  var priceEl = document.getElementById('btc-price');
+  var changeEl = document.getElementById('btc-change');
+  var srcEl = document.getElementById('btc-src');
+  var url = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true';
+  function fmt(n) { return n.toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+  function fmtPct(n) { return (n > 0 ? '+' : '') + n.toFixed(2) + '%'; }
+  fetch(url)
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) {
+      var btc = d && d.bitcoin;
+      if (!btc || typeof btc.usd !== 'number') throw new Error('unexpected response');
+      var cls = (typeof btc.usd_24h_change === 'number' && btc.usd_24h_change < 0) ? 'price-down' : 'price-up';
+      priceEl.innerHTML = '$' + fmt(btc.usd) + ' <small>USD</small>';
+      changeEl.innerHTML = '24h: <span class="' + cls + '">' + fmtPct(btc.usd_24h_change) + '</span> &middot; ';
+      srcEl.textContent = 'live from CoinGecko, fetched just now';
+    })
+    .catch(function () {
+      // Keep the build-time price already in the HTML; label it as cached.
+      srcEl.textContent = 'live fetch failed — showing the price from when this page was built, Dec 5, 2026 22:11 MYT';
+    });
+})();
+
+// ENS identity — live resolution from Sepolia (ENSv2). Values are only ever
+// shown after a successful live fetch. Any failure leaves an explicit
+// "unavailable" / "not registered yet" label; nothing is faked.
+(function () {
+  var badge = document.getElementById('ens-badge');
+  var addrEl = document.getElementById('ens-address');
+  var recipEl = document.getElementById('ens-recipient');
+  var subEl = document.getElementById('ens-agent-sub');
+  var primaryEl = document.getElementById('ens-primary');
+  var recordsEl = document.getElementById('ens-records');
+  var noteEl = document.getElementById('ens-note');
+  function unavailable(msg) {
+    badge.textContent = 'UNAVAILABLE';
+    badge.className = 'badge no';
+    addrEl.textContent = 'unavailable — ' + msg;
+    recipEl.textContent = 'unavailable';
+    subEl.textContent = 'unavailable';
+    primaryEl.textContent = 'unavailable';
+    recordsEl.innerHTML = '<p class="muted" style="margin:10px 0 0;">ENS text records unavailable — ' + msg + '.</p>';
+    noteEl.textContent = 'Live Sepolia fetch failed. Nothing on this card was verified — check the README for the registration status.';
+  }
+  function notRegistered() {
+    badge.textContent = 'NOT REGISTERED YET';
+    badge.className = 'badge no';
+    addrEl.textContent = 'no address record on Sepolia yet';
+    recipEl.textContent = 'no address record on Sepolia yet';
+    subEl.textContent = 'no address record on Sepolia yet';
+    primaryEl.textContent = 'not set yet';
+    recordsEl.innerHTML = '<p class="muted" style="margin:10px 0 0;">No ENS records yet — btcvaultguardian.eth is available on Sepolia and waiting to be registered (see ENS-REGISTRATION.md in the repo).</p>';
+    noteEl.textContent = 'Checked live on Sepolia just now: the name has no resolver, so it is not registered yet. The agent runs without ENS until registration is done.';
+  }
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/ethers@6.17.0/dist/ethers.umd.min.js';
+  s.onload = function () { resolveEns(); };
+  s.onerror = function () { unavailable('ethers library failed to load'); };
+  document.head.appendChild(s);
+
+  function resolveEns() {
+    try {
+      var ethers = window.ethers;
+      var provider = new ethers.JsonRpcProvider('https://ethereum-sepolia-rpc.publicnode.com', { chainId: 11155111, name: 'sepolia' }, { staticNetwork: true });
+      var UR = '0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe'; // Universal Resolver proxy, same on mainnet + Sepolia
+      var urIface = new ethers.Interface(['function resolve(bytes name, bytes data) view returns (bytes, address)']);
+      var addrIface = new ethers.Interface(['function addr(bytes32 node) view returns (address)']);
+      var textIface = new ethers.Interface(['function text(bytes32 node, string key) view returns (string)']);
+      var nameIface = new ethers.Interface(['function name(bytes32 node) view returns (string)']);
+      function resolveCall(name, iface, fn, args) {
+        var dnsName = ethers.dnsEncode(name);
+        var data = iface.encodeFunctionData(fn, args);
+        return provider.call({ to: UR, data: urIface.encodeFunctionData('resolve', [dnsName, data]) })
+          .then(function (raw) {
+            var decoded = urIface.decodeFunctionResult('resolve', raw);
+            return iface.decodeFunctionResult(fn, decoded[0])[0];
+          });
+      }
+      function resolveAddr(name) {
+        return resolveCall(name, addrIface, 'addr', [ethers.namehash(name)])
+          .catch(function () { return null; })
+          .then(function (a) { return (a && a !== ethers.ZeroAddress) ? a : null; });
+      }
+      function getText(name, key) {
+        return resolveCall(name, textIface, 'text', [ethers.namehash(name), key]).catch(function () { return null; });
+      }
+      Promise.all([
+        resolveAddr('btcvaultguardian.eth'),
+        resolveAddr('strategy.btcvaultguardian.eth'),
+        resolveAddr('agent.btcvaultguardian.eth'),
+        getText('btcvaultguardian.eth', 'description'),
+        getText('btcvaultguardian.eth', 'vault'),
+        getText('btcvaultguardian.eth', 'guardrail.cap'),
+        getText('btcvaultguardian.eth', 'agent.model'),
+        getText('btcvaultguardian.eth', 'url'),
+        getText('agent.btcvaultguardian.eth', 'agent.lastDecision'),
+        getText('btcvaultguardian.eth', 'agent.interface'),
+        getText('btcvaultguardian.eth', 'agent.accounts'),
+        getText('btcvaultguardian.eth', 'agent.payment'),
+        getText('btcvaultguardian.eth', 'agent.registry')
+      ]).then(function (r) {
+        var addr = r[0], recip = r[1], sub = r[2];
+        var desc = r[3], vault = r[4], cap = r[5], model = r[6], url = r[7];
+        var lastDecision = r[8], iface = r[9], accounts = r[10], payment = r[11], registry = r[12];
+        if (!addr) { notRegistered(); return; }
+        badge.textContent = 'LIVE · Sepolia';
+        badge.className = 'badge ok';
+        addrEl.innerHTML = '<a href="https://sepolia.etherscan.io/address/' + addr + '">' + addr + '</a>';
+        recipEl.textContent = recip || 'no address record yet';
+        subEl.textContent = sub || 'no address record yet';
+        var rows = [];
+        if (desc) rows.push(['description', desc]);
+        if (vault) rows.push(['vault (Tachi Signet)', vault]);
+        if (cap) rows.push(['guardrail', cap]);
+        if (model) rows.push(['agent model', model]);
+        if (url) rows.push(['project', url]);
+        if (iface) rows.push(['agent interface', iface]);
+        if (accounts) rows.push(['accounts', accounts]);
+        if (payment) rows.push(['payment', payment]);
+        if (registry) rows.push(['agent registry', registry]);
+        if (lastDecision) rows.push(['last decision', lastDecision]);
+        recordsEl.innerHTML = rows.length
+          ? rows.map(function (kv) { return '<div class="row"><span class="k">' + kv[0] + '</span><span class="v">' + kv[1] + '</span></div>'; }).join('')
+          : '<p class="muted" style="margin:10px 0 0;">Address record is set; text records not set yet.</p>';
+        // Primary name (reverse): address -> name, verified by the resolver.
+        var reverseName = addr.toLowerCase().slice(2) + '.addr.reverse';
+        resolveCall(reverseName, nameIface, 'name', [ethers.namehash(reverseName)])
+          .then(function (n) { primaryEl.textContent = n || 'not set'; })
+          .catch(function () { primaryEl.textContent = 'not set'; });
+        noteEl.textContent = 'Resolved live from Sepolia just now via the ENS Universal Resolver. Name: btcvaultguardian.eth — see the repo README for the full record list.';
+      }).catch(function (e) { unavailable('Sepolia RPC error: ' + (e && e.message ? e.message.slice(0, 80) : 'unknown')); });
+    } catch (e) {
+      unavailable('unexpected error: ' + (e && e.message ? e.message.slice(0, 80) : 'unknown'));
+    }
+  }
+})();
+</script>
+</body>
+</html>

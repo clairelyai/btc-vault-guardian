@@ -1,0 +1,44 @@
+{
+  "network": "tachi-signet",
+  "chainId": "0x54434849",
+  "rpc": "https://rpc-signet.tachibtc.com",
+  "explorer": "https://signet.tachibtcscan.com",
+  "deployedAt": "2026-12-03T13:17:59.108Z",
+  "deployer": "0x707c46b9573b50bb6508af7abea4babf3d9c0af5",
+  "agent": "0x707c46b9573b50bb6508af7abea4babf3d9c0af5",
+  "tb1p": "tb1pzp9l4gcs70wey0mng63xmgr5vyz06tyl38dkwkj9qca3h0d5t9dqnf4gye",
+  "token": "0x7a35f5a2fec094ec866787577512451a0318c2ef",
+  "vault": "0x3e5683a272f482f17e2f28b9cb8963190924c488",
+  "recipient": "0x707c46b9573b50bb6508af7abea4babf3d9c0af5",
+  "supplyTestUsd": "1000000",
+  "maxBps": 1000,
+  "txs": {
+    "deployToken": {
+      "hash": "20bb20f656e53ecf5010f5ba7854e5ce0c0cb59d5504cf379917be81aadb9989",
+      "url": "https://signet.tachibtcscan.com/tx/20bb20f656e53ecf5010f5ba7854e5ce0c0cb59d5504cf379917be81aadb9989",
+      "gasUsed": 556755
+    },
+    "deployVault": {
+      "hash": "a1c6c631f82c78d1d662cacdb7667fca7114752e38a14d6bd6a5cbe634f0138f",
+      "url": "https://signet.tachibtcscan.com/tx/a1c6c631f82c78d1d662cacdb7667fca7114752e38a14d6bd6a5cbe634f0138f",
+      "gasUsed": 661004
+    },
+    "fundVault": {
+      "hash": "355d515f79ada5a67adb74526ba3a7c1a37c253d8a63fe9f77157a209b23ad2f",
+      "url": "https://signet.tachibtcscan.com/tx/355d515f79ada5a67adb74526ba3a7c1a37c253d8a63fe9f77157a209b23ad2f",
+      "gasUsed": 46803
+    },
+    "whitelist": {
+      "hash": "5a9ea41bd9031c429d5f12af06e7ef9f300c183f2a268c09f139ce2abad5b602",
+      "url": "https://signet.tachibtcscan.com/tx/5a9ea41bd9031c429d5f12af06e7ef9f300c183f2a268c09f139ce2abad5b602",
+      "gasUsed": 46419
+    }
+  },
+  "demoTxs": {
+    "scenarioA": "https://signet.tachibtcscan.com/tx/1cd95dfba58bcb2da7681a08bdbb484d0b913acdd0314f4e3699e476ee33cbbb",
+    "scenarioB": "https://signet.tachibtcscan.com/tx/4ef9c6b8ec9efe936b02402baf7ddd2e2bcd9903a5f148ba235ba0d3b5431a0c",
+    "scenarioB2": "https://signet.tachibtcscan.com/tx/9dd75f138cf459a5b57d940686165e03d66804619923640d6a5c27653e15c93e"
+  },
+  "stranger": "0x000000000000000000000000000000000000dEaD",
+  "demoRunAt": "2026-12-03T13:19:37.019Z"
+}

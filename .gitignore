@@ -1,0 +1,7 @@
+node_modules/
+.env
+contracts/out/
+mcp/dist/
+mcp/verification-log-local.json
+mcp/verification-log-standalone-local.json
+.DS_Store

@@ -1,0 +1,9 @@
+# Cloudflare Worker (canonical SDK build) — see docs/mcp-server-notes.md.
+# The LIVE deployment is the Cloudflare Pages Advanced Mode deployment
+# (project btc-vault-guardian-mcp, _worker.js = standalone build), because
+# API-created Workers do not get workers.dev routing in this account
+# (Error 1042; see notes). When wrangler access is available, deploy this
+# SDK build instead: `npx wrangler deploy` (uses src/worker.mjs).
+name = "btc-vault-guardian-mcp"
+main = "src/worker.mjs"
+compatibility_date = "2025-12-06"
