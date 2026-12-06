@@ -137,4 +137,4 @@ node scripts/demo.mjs --signet          # scenarios A + B + B2 on Signet, saves 
 
 **Trusted services.** CoinGecko (live BTC price, free public API, no key), OpenAI (model proposals), Tachi RPC and faucet. If OpenAI is unreachable, live mode fails loudly — it never silently falls back to mock. If the price fetch fails, the agent uses the last-known price labelled `CACHED`.
 
-**Known limits.** TestUSD is a stand-in token; the B2 rejection is shown via mock only; one key is both owner and agent by default; no zkML (decisions are verifiable via on-chain receipts instead).
+**Known limits.** TestUSD is a stand-in token; the B2 rejection is shown via mock only; one key is both owner and agent by default; no zkML (decisions are verifiable via on-chain receipts instead). `agent.lastDecision` is currently published by the owner; the EAC grant lets the agent write it directly once its key is restored.
