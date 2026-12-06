@@ -61,6 +61,13 @@ The live demo dashboard fetches the name, addresses, subnames, and text records 
 ## Verifiable evidence
 
 No zkML. Instead, every decision is independently verifiable on-chain: each proposal becomes a transaction on Tachi Signet with a receipt, and a rejected proposal emits a `Rejected` event with a reason code. Anyone can check the proposal, the outcome, and the amounts on signet.tachibtcscan.com without trusting this repo. The model's reason text is committed on-chain as `reasonHash` in both `Executed` and `Rejected` events, so the published reason cannot be rewritten after the fact.
+### Built progressively during the event
+
+The work was built over Dec 3-6, 2026, inside the event window — not dumped in one commit. The on-chain record shows the progression:
+
+- **Dec 3:** GuardedVault + TestUSD deployed on Tachi Signet ([`0x3e56…2488`](https://signet.tachibtcscan.com/address/0x3e5683a272f482f17e2f28b9cb8963190924c488)).
+- **Dec 5:** live demo — A executed ([`02a34c07…860ec`](https://signet.tachibtcscan.com/tx/0x02a34c07d0bc02b8f870ed463e868de5ae0cf939d15bc8b800249c836860ec)), B rejected code 3 ([`2a1e2e68…0b0e1`](https://signet.tachibtcscan.com/tx/0x2a1e2e683bd43167df63b9f930f41879cbaf54cf1d4cd0b8a57054607ef6b0e1)).
+- **Dec 6:** `btcvaultguardian.eth` registered on Sepolia; agent ID 11999 minted on the ERC-8004 registry ([`0x32115118…96d177`](https://sepolia.etherscan.io/tx/0x32115118caf9a6dfbfe40a10793128bd458d73add08eefc614b837d99b96d177)) and linked to the name (see below).
 
 ## Quickstart (mock demo, no keys, no network)
 
@@ -93,7 +100,6 @@ Live mode calls OpenAI `chat/completions` with a JSON-only response (`response_f
 **What the agent does autonomously:** it reads the live BTC price, asks OpenAI for a rebalance proposal, and submits that proposal to the contract. No human approves each proposal — the contract is the only check.
 
 **What is mocked or runs offchain:** TestUSD is a stand-in ERC-20 (Tachi Signet has no native BTC token to hold in a vault; gas is real Signet sats). The B2 rejection is shown via a mock proposal — the live AI has demonstrated an execute (A) and an over-cap rejection (B) on-chain; the non-whitelist rejection uses the same contract and code path. The BTC price comes from the CoinGecko free API (offchain, no key); the model runs on OpenAI (offchain). If the price fetch fails, the agent falls back to the last-known price labelled `CACHED`. zkML was not implemented (decisions are verifiable via on-chain receipts instead).
-
 ## Deploying to Signet
 
 ```
@@ -123,7 +129,6 @@ node scripts/demo.mjs --signet          # scenarios A + B + B2 on Signet, saves 
 | `docs/` | Notes: EAC writer, MCP server, ERC-8004 registry research, ENS registration guide. |
 | `demo/` | Demo run logs. |
 | `deployments/signet.json` | Deployed addresses, deploy txs, demo tx links. |
-
 ## Security note
 
 **Key custody.** The Tachi private key lives only in `.env` (gitignored, never committed, never printed — `gen-key.mjs` prints addresses only). It controls only Signet test funds (worthless test sats + TestUSD). The OpenAI key is kept out of the repo (environment variable or Secure Vault).
