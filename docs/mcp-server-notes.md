@@ -65,8 +65,7 @@ Chain reads (all public, keyless):
 
 - **Public URL: https://btc-vault-guardian-mcp.pages.dev/mcp**
   (`GET /` returns an info JSON; `POST /mcp` is the MCP endpoint.)
-- Cloudflare Pages project `btc-vault-guardian-mcp` (account
-  `Ccestmignonne@gmail.com's Account`), Advanced Mode: `_worker.js` is the
+- Cloudflare Pages project `btc-vault-guardian-mcp, Advanced Mode: `_worker.js` is the
   standalone build (`dist/worker-standalone.js`, 29,836 bytes).
 - Deployment `17cafe08-46fa-4376-8eee-64f395d51199`, stage `deploy` =
   `success` 2026-12-06 05:56:04 UTC. Production URL
